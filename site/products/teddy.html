@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teddy Bear Cake (D-17) — Yum Prum Bakery</title>
+  <meta name="description" content="A pink bow, little paws and a coat of piped buttercream roses." />
+  <link rel="stylesheet" href="product-theme.css?v=16" />
+  <style>
+    :root {
+      --bg-radial: radial-gradient(circle at 18% 12%, #B85B78 0%, #7C324B 42%, #4A1B2C 100%);
+      --theme-deep: #4A1B2C;
+      --theme-mid: #8E3E5B;
+      --theme-accent: #D66B8B;
+      --crumb-1: #E2839F;
+      --crumb-2: #8C583C;
+      --crumb-3: #D46486;
+    }
+  </style>
+</head>
+<body data-slug="teddy">
+  <div class="stage-shell">
+    <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+    <div class="bg-layer-next" id="bgLayerNext" aria-hidden="true"></div>
+    <div class="bg-vignette" aria-hidden="true"></div>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-word" id="marqueeWord">TEDDY</div>
+    </div>
+
+    <div class="particles-layer" id="particlesLayer" aria-hidden="true">
+      <span class="particle p1"></span>
+      <span class="particle p2"></span>
+      <span class="particle p3"></span>
+      <span class="particle p4"></span>
+      <span class="particle p5"></span>
+      <span class="particle p6"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand-word" href="../index.html" aria-label="Yum Prum Bakery home"><img class="brand-logo-img" src="../assets/brand/yum-prum-logo-cream.png" width="760" height="321" alt="Yum Prum Bakery" /></a>
+      <nav class="top-nav" aria-label="Main">
+        <a href="../index.html#menu">menu</a>
+        <a href="../index.html#book">cake book</a>
+        <a href="../index.html#occasions">occasions</a>
+        <a href="../index.html#visit">bakery</a>
+        <a href="../index.html#faq">faq</a>
+      </nav>
+      <div class="topbar-tools">
+        <button type="button" class="topbar-bag" data-open-quote aria-label="Open order bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1.3 14h-19ZM8 10V6a4 4 0 0 1 8 0v4"/></svg><span>Order Bag</span></button>
+        <button type="button" class="topbar-hamb" id="mobileNavToggle" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+      </div>
+    </header>
+
+    <main class="hero-grid">
+      <section class="col-left" id="colLeft">
+        <div class="eyebrow-row">
+          <span id="elCategory">Celebration Cakes</span>
+          <span class="code-pill" id="elCode">D-17</span>
+        </div>
+        <h1 class="product-title" id="elTitle">Teddy Bear Cake</h1>
+        <p class="product-desc" id="elDesc">A pink bow, little paws and a coat of piped buttercream roses.</p>
+        <div class="cta-row">
+          <button type="button" class="btn-primary" data-open-quote>Order Now &rarr;</button>
+          <a class="btn-ghost" href="../index.html#menu">Back to Menu</a>
+        </div>
+      </section>
+
+      <section class="col-center" aria-label="Product visual">
+        <div class="hero-product-stage" id="heroProductStage">
+          <img class="hero-product-img" id="heroProductImg" src="../assets/products-hero/teddy.png" alt="Teddy Bear Cake — Yum Prum Bakery" width="900" height="900" />
+          <div class="ground-shadow" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="col-right">
+        <div class="col-right-copy" id="colRightCopy">
+          <h2 class="craft-title" id="elCraftTitle">Hand-Piped, Made to Order</h2>
+          <p class="craft-copy" id="elCraftCopy">Velvety buttercream rosettes piped by hand in our DHA Phase 1 kitchen. Custom bow colours &amp; flavours.</p>
+        </div>
+
+        <div class="related-wrap">
+          <div class="related-header">
+            <span id="relatedTitle">More in Celebration Cakes</span>
+            <span id="relatedCount"></span>
+          </div>
+          <div class="related-strip" id="relatedStrip" aria-label="Related products in this category"></div>
+        </div>
+
+        <div class="notes-pills" id="notesPills" aria-label="Tasting & craft notes"></div>
+        <div class="note-popover" id="notePopover" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="cat-pills" id="catPills" aria-label="Browse categories"></div>
+      <div class="pager-controls">
+        <span class="pager-count" id="pagerCount"></span>
+        <button type="button" class="circle-btn" id="prevBtn" aria-label="Previous product">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="circle-btn" id="nextBtn" aria-label="Next product">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="sideDrawer" aria-label="WhatsApp order quote">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawerTitle">Order Teddy Bear Cake</h2>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <form class="quote-form" id="quoteForm">
+        <p id="drawerProdSummary" style="font-size:0.86rem;line-height:1.5;color:rgba(43,18,10,0.8)">Share your date and notes to open a pre-filled WhatsApp message for <strong>Teddy Bear Cake (D-17)</strong>.</p>
+        <label class="field-label">
+          Preferred Date
+          <input class="field-input" id="qDate" type="date" />
+        </label>
+        <label class="field-label">
+          Size / Box Preference
+          <select class="field-select" id="qSize">
+            <option value="Ask bakery for best size">Ask bakery for best size</option>
+            <option value="Mini / Bento (4-inch)">Mini / Bento (4-inch)</option>
+            <option value="Standard Celebration (2 lb)">Standard Celebration (2 lb)</option>
+            <option value="Large Gathering (3-4 lb)">Large Gathering (3-4 lb)</option>
+            <option value="Gift Box / Party Assortment">Gift Box / Party Assortment</option>
+          </select>
+        </label>
+        <label class="field-label">
+          Inscription, Colours &amp; Flavour Notes
+          <textarea class="field-textarea" id="qNotes" placeholder="e.g. Chocolate malt sponge, pastel pink icing, message on top..."></textarea>
+        </label>
+        <button type="submit" class="wa-submit-btn">Send Quote on WhatsApp &rarr;</button>
+      </form>
+      <div class="bakery-info-box">
+        <strong>Yum Prum Bakery</strong><br />
+        26 N Commercial, DHA Phase 1, Lahore<br />
+        Open daily · 9:00 AM – 11:00 PM<br />
+        WhatsApp: +92 335 9867786 · @yum_prum
+      </div>
+    </div>
+  </aside>
+
+  <script src="product-theme.js?v=9"></script>
+</body>
+</html>

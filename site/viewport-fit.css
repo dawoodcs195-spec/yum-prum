@@ -1,0 +1,784 @@
+/* Single-Screen Fit Tuning for All Homepage Sections (excludes product detail pages) */
+
+/* Clean anchor landing below floating navbar */
+#cakes,
+#book,
+#menu,
+#gallery,
+#occasions,
+#visit,
+#faq {
+  scroll-margin-top: 78px;
+}
+
+@media (min-width: 900px) {
+  /* 1. Signature Cakes (#cakes) — headline, 3 cards, and bottom arrows fit in 1 screen */
+  main #cakes {
+    padding-block: clamp(20px, 2.8vh, 36px) !important;
+  }
+  main #cakes .cakes-intro {
+    padding-bottom: clamp(14px, 2vh, 22px) !important;
+    gap: 18px !important;
+  }
+  main #cakes #signatures-title {
+    font-size: clamp(2.1rem, 3.5vw, 3.1rem) !important;
+    line-height: 0.98 !important;
+  }
+  main #cakes .cakes-paper {
+    max-width: min(1140px, 90vw) !important;
+    padding: clamp(26px, 3.4vh, 40px) clamp(28px, 3.8vw, 52px) clamp(22px, 2.8vh, 34px) !important;
+  }
+  #cakes #signature-tray {
+    gap: clamp(16px, 1.8vw, 26px) !important;
+  }
+  #cakes #signature-tray .menu-stage {
+    aspect-ratio: 1.32 !important;
+  }
+  #cakes #signature-tray .menu-caption {
+    min-height: 34px !important;
+    margin-top: 4px !important;
+  }
+  main #cakes .cakes-nav,
+  main #cakes .cakes-controls {
+    margin-top: clamp(10px, 1.5vh, 18px) !important;
+  }
+
+  /* 2. The Cake Book (#book) — title + full open book spread fit in 1 screen */
+  main #book {
+    padding-block: clamp(20px, 2.8vh, 36px) !important;
+  }
+  main #book h2 {
+    font-size: clamp(2.1rem, 3.6vw, 3.2rem) !important;
+    margin-top: 4px !important;
+  }
+  main #book .book-head {
+    margin-bottom: clamp(14px, 2vh, 22px) !important;
+  }
+  main #book .book-stage,
+  main #book .book-spread,
+  main #book .book-shell {
+    max-width: min(1020px, 80vw) !important;
+    max-height: 70vh !important;
+    margin-inline: auto !important;
+  }
+
+  /* 3. Our Menu (.menu-frame / #menu) — compact header + tighter paper & card spacing */
+  .menu-frame {
+    padding: clamp(24px, 3.2vh, 42px) clamp(1rem, 3vw, 2.5rem) clamp(28px, 3.4vh, 44px) !important;
+    margin-top: 0 !important;
+  }
+  #menu .menu-toolbar {
+    padding-bottom: clamp(16px, 2.2vh, 26px) !important;
+  }
+  main #menu #menu-title {
+    font-size: clamp(2.1rem, 3.4vw, 3rem) !important;
+  }
+  #menu .menu-paper {
+    max-width: min(1160px, 92vw) !important;
+    padding: clamp(28px, 3.6vh, 44px) clamp(28px, 3.8vw, 54px) clamp(34px, 4vh, 52px) !important;
+  }
+  #menu #products {
+    gap: clamp(28px, 3.2vh, 42px) clamp(16px, 1.8vw, 26px) !important;
+    margin-top: clamp(20px, 2.4vh, 30px) !important;
+  }
+  #menu #products .menu-stage {
+    aspect-ratio: 1.3 !important;
+  }
+
+  /* 4. The Gallery (#gallery.fg-section) — heading + full curved arc fit in 1 screen */
+  #gallery.fg-section {
+    margin-top: clamp(18px, 2.4vh, 32px) !important;
+    padding: clamp(16px, 2.4vh, 28px) 0 clamp(14px, 2vh, 24px) !important;
+  }
+  #gallery.fg-section .fg-title {
+    font-size: clamp(2rem, 3.5vw, 3.1rem) !important;
+  }
+  .fg-sub {
+    margin-top: 8px !important;
+    font-size: 14px !important;
+  }
+  .fg-stage {
+    margin-top: clamp(16px, 2.4vh, 28px) !important;
+    height: clamp(320px, 48vh, 410px) !important;
+  }
+
+  /* 5. Make It Yours (#occasions) — title, customizer controls & cake plaque fit in 1 screen */
+  .yp-lower {
+    padding-block: clamp(24px, 3vh, 42px) 0 !important;
+  }
+  main #occasions.studio {
+    margin-bottom: clamp(24px, 3vh, 42px) !important;
+  }
+  .studio-top {
+    padding-bottom: clamp(14px, 2vh, 22px) !important;
+  }
+  main .yp-lower #occasions h2 {
+    font-size: clamp(2.2rem, 3.6vw, 3.4rem) !important;
+  }
+  .paper.studio-grid {
+    max-width: min(1220px, 92vw) !important;
+    padding: clamp(28px, 3.6vh, 46px) clamp(30px, 4vw, 56px) !important;
+    align-items: center !important;
+  }
+  .studio-choices h3 {
+    font-size: clamp(2rem, 3vw, 2.9rem) !important;
+    margin-top: 8px !important;
+  }
+  .studio-group,
+  .studio-action {
+    margin-top: clamp(10px, 1.4vh, 18px) !important;
+  }
+  .studio-group p,
+  .studio-action label {
+    font-size: clamp(14px, 1vw, 17px) !important;
+    margin-bottom: 6px !important;
+  }
+  .studio-picks button {
+    min-height: 36px !important;
+    padding: 6px 14px !important;
+    font-size: 13.5px !important;
+  }
+  .studio-entry input {
+    padding: 10px 64px 10px 16px !important;
+  }
+  #studio-chat {
+    margin-top: 12px !important;
+    min-height: 44px !important;
+    font-size: 15px !important;
+  }
+  .studio-visual {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .studio-preview {
+    width: min(390px, 34vw) !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* 6. Visit Yum Prum & FAQ (#visit) — clean single-screen proportions */
+  .paper.bakery-spread {
+    max-width: min(1220px, 92vw) !important;
+    padding: clamp(30px, 3.8vh, 48px) clamp(30px, 4vw, 56px) !important;
+    row-gap: clamp(22px, 3vh, 38px) !important;
+  }
+  .bakery-photos {
+    max-width: min(440px, 36vw) !important;
+    justify-self: center !important;
+    width: 100% !important;
+  }
+  main .yp-lower #visit #visit-heading {
+    font-size: clamp(2.2rem, 3.6vw, 3.4rem) !important;
+  }
+  #bakery-status {
+    margin: 12px 0 18px !important;
+  }
+  .bakery-info {
+    font-size: clamp(15px, 1.15vw, 18px) !important;
+  }
+  .bakery-today {
+    margin: 0.9em 0 !important;
+  }
+  .bakery-spread #faq {
+    padding-top: clamp(20px, 2.6vh, 32px) !important;
+  }
+  main .yp-lower #faq #faq-heading {
+    font-size: clamp(2.4rem, 4vw, 3.6rem) !important;
+  }
+  .bakery-question h3 {
+    font-size: clamp(15px, 1.15vw, 18px) !important;
+  }
+  .bakery-question button {
+    padding: 11px 16px 11px 22px !important;
+  }
+}
+
+/* Remove YP-01 / D-01 code pill from all product cards */
+:is(#products, #signature-tray) .menu-code {
+  display: none !important;
+}
+
+/* Mobile 2-column Signature Cakes & Menu cards — single-screen balanced fit */
+@media (max-width: 760px) {
+  main #cakes {
+    padding-block: 20px 24px !important;
+  }
+  main #cakes .cakes-intro {
+    max-width: 100% !important;
+    padding: 0 16px 16px !important;
+    gap: 10px !important;
+  }
+  main #cakes #signatures-title {
+    font-size: clamp(1.95rem, 8.5vw, 2.6rem) !important;
+    line-height: 0.98 !important;
+  }
+  main #cakes .cakes-details p {
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 10px !important;
+  }
+  main #cakes .cakes-actions {
+    gap: 8px !important;
+  }
+  main #cakes .cakes-actions > * {
+    min-height: 36px !important;
+    padding: 7px 13px !important;
+    font-size: 13px !important;
+  }
+  main #cakes .cakes-paper {
+    max-width: 100% !important;
+    padding: 26px 14px 18px !important;
+  }
+  #cakes #signature-tray,
+  #menu #products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 12px !important;
+  }
+  #cakes #signature-tray .menu-stage,
+  #menu #products .menu-stage {
+    aspect-ratio: 1.12 !important;
+  }
+  #cakes #signature-tray .menu-caption,
+  #menu #products .menu-caption {
+    min-height: 30px !important;
+    margin-top: 6px !important;
+    padding: 0 32px 0 4px !important;
+  }
+  main #cakes #signature-tray .product-name,
+  main #menu #products .product-name {
+    font-size: 13.5px !important;
+    line-height: 1.18 !important;
+  }
+  #cakes #signature-tray .signature-item {
+    font-size: 12px !important;
+    margin-left: 4px !important;
+    gap: 4px !important;
+  }
+  #cakes #signature-tray .signature-item svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  #cakes #signature-tray .card-wrap > .save {
+    bottom: 28px !important;
+    right: 0 !important;
+    transform: scale(0.86);
+  }
+  main #cakes .cakes-nav,
+  main #cakes .cakes-controls {
+    margin-top: 14px !important;
+  }
+  main #cakes .cakes-direction {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  /* Compact .facts strip on phone */
+  .facts {
+    padding: 16px 12px !important;
+    margin-block: 10px !important;
+    gap: 12px 0 !important;
+  }
+  .facts > * {
+    padding: 4px 6px !important;
+    font-size: 14.5px !important;
+  }
+
+  /* 2. The Cake Book (#book) — full 2-page open book spread & 3D page turn on phone */
+  main #book {
+    padding: 20px 8px 24px !important;
+    margin-bottom: 0 !important;
+  }
+  main #book .book-intro {
+    max-width: 100% !important;
+    gap: 10px !important;
+    padding: 0 8px 14px !important;
+  }
+  main #book .book-kicker {
+    font-size: 10.5px !important;
+    gap: 7px !important;
+  }
+  main #book .book-kicker svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  main #book h2 {
+    font-size: clamp(1.8rem, 7.8vw, 2.3rem) !important;
+    line-height: 1 !important;
+    margin: 3px 0 0 !important;
+    padding-bottom: 0 !important;
+  }
+  main #book .pager {
+    gap: 8px !important;
+  }
+  main #book .pager button[data-page] {
+    display: none !important;
+  }
+  main #book #turn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  main #book .pager output {
+    min-width: auto !important;
+    text-align: left !important;
+    font-size: 12px !important;
+  }
+  main #book .spread {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    max-width: 100% !important;
+    min-height: clamp(275px, 74vw, 365px) !important;
+    perspective: 1400px !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  main #book .book-sheet {
+    display: block !important;
+    filter: drop-shadow(0 2px #cbb49b) drop-shadow(0 2px #efdfcd) drop-shadow(0 1.5px #ad9176) drop-shadow(0 10px 12px #230b005e) !important;
+  }
+  main #book .book-photo {
+    padding: 8% 6% 9% 8% !important;
+  }
+  main #book .book-photo.behind {
+    padding: 4% 3% 4.5% 4% !important;
+  }
+  main #book .book-print {
+    aspect-ratio: 0.96 !important;
+    max-width: 100% !important;
+  }
+  main #book .book-cutout {
+    scale: 1 !important;
+    transform-origin: 50% 50% !important;
+  }
+  main #book .book-view {
+    bottom: 5% !important;
+    min-height: 24px !important;
+    padding: 3px 8px !important;
+    font-size: 9.5px !important;
+    gap: 4px !important;
+  }
+  main #book .book-view svg {
+    width: 11px !important;
+    height: 11px !important;
+  }
+  main #book .recipe {
+    padding: 11% 7% 10% 7% !important;
+    min-height: 0 !important;
+  }
+  main #book .recipe.behind {
+    padding: 5.5% 3.5% 5% 3.5% !important;
+  }
+  main #book .book-code {
+    font-size: 8.5px !important;
+    gap: 5px !important;
+    letter-spacing: 0.06em !important;
+    padding-right: 26px !important;
+  }
+  main #book .book-code i {
+    width: 3px !important;
+    height: 3px !important;
+  }
+  main #book .recipe h3 {
+    font-size: clamp(1rem, 4.9vw, 1.4rem) !important;
+    line-height: 0.98 !important;
+    margin: 6px 0 5px !important;
+  }
+  main #book .recipe p {
+    font-size: clamp(10px, 2.7vw, 12px) !important;
+    line-height: 1.32 !important;
+  }
+  main #book .recipe dl {
+    margin: 7px 0 9px !important;
+  }
+  main #book .recipe dl div {
+    padding: 4px 0 !important;
+    gap: 4px !important;
+  }
+  main #book .recipe dt {
+    font-size: 8px !important;
+    letter-spacing: 0.06em !important;
+  }
+  main #book .recipe dd {
+    font-size: clamp(9.5px, 2.6vw, 11.5px) !important;
+    text-align: right !important;
+  }
+  main #book .book-actions {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 5px !important;
+    font-size: 10.5px !important;
+    width: 100% !important;
+  }
+  main #book .book-actions button {
+    padding: 4px 5px 4px 10px !important;
+    gap: 6px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+  main #book .book-actions button svg {
+    width: 18px !important;
+    height: 18px !important;
+    padding: 3px !important;
+  }
+  main #book .book-actions a {
+    min-height: 24px !important;
+    font-size: 10.5px !important;
+  }
+  main #book .save {
+    right: 8% !important;
+    top: 1.5% !important;
+    width: 24px !important;
+    height: 34px !important;
+    padding-bottom: 4px !important;
+  }
+  main #book .save svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  main #book .book-index {
+    margin-top: 12px !important;
+    gap: 3px !important;
+  }
+  main #book .book-index button {
+    height: 28px !important;
+  }
+
+  /* 3. Our Menu (.menu-frame / #menu) — compact single-screen header + 2-col cards */
+  .menu-frame {
+    padding: 24px 12px 26px !important;
+    margin-top: 0 !important;
+  }
+  #menu .menu-toolbar {
+    max-width: 100% !important;
+    gap: 10px !important;
+    padding: 0 4px 14px !important;
+  }
+  main #menu #menu-title {
+    font-size: clamp(1.9rem, 8.2vw, 2.5rem) !important;
+    padding-bottom: 0 !important;
+  }
+  #menu .menu-controls {
+    gap: 8px !important;
+  }
+  #menu .filters {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px 4px !important;
+    justify-items: stretch !important;
+  }
+  #menu .filters button {
+    min-height: auto !important;
+    padding: 6px 4px 7px !important;
+    font-size: 11.5px !important;
+    gap: 4px !important;
+    border-radius: 14px !important;
+  }
+  #menu .filters button img {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  #menu .catalogue-bar {
+    gap: 6px !important;
+  }
+  #menu .catalogue-bar > * {
+    min-height: 36px !important;
+    font-size: 13px !important;
+  }
+  #menu #menu-search {
+    height: 36px !important;
+    font-size: 13.5px !important;
+  }
+  #menu .menu-paper {
+    max-width: 100% !important;
+    padding: 22px 14px 24px !important;
+  }
+  #menu #products {
+    margin-top: 16px !important;
+    gap: 18px 12px !important;
+  }
+  #menu #products .card-wrap > .save {
+    bottom: 0 !important;
+    right: 0 !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+  }
+  #menu .more {
+    margin-top: 18px !important;
+    padding: 8px 10px 8px 18px !important;
+    font-size: 14px !important;
+    gap: 12px !important;
+  }
+  #menu .more svg {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  /* 4. The Gallery (#gallery.fg-section) — single-screen phone fit */
+  #gallery.fg-section {
+    margin-top: 20px !important;
+    padding: 16px 0 12px !important;
+  }
+  .fg-kicker {
+    font-size: 10.5px !important;
+    margin-bottom: 4px !important;
+  }
+  #gallery.fg-section .fg-title {
+    font-size: clamp(1.75rem, 7.6vw, 2.25rem) !important;
+    padding: 0 14px !important;
+  }
+  .fg-sub {
+    margin-top: 6px !important;
+    padding: 0 16px !important;
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+  }
+  .fg-stage {
+    margin-top: 16px !important;
+  }
+  .fg-caption-row {
+    margin-top: 10px !important;
+    gap: 10px !important;
+    padding: 0 12px !important;
+  }
+  .fg-caption {
+    min-height: 52px !important;
+    gap: 5px !important;
+  }
+  .fg-label {
+    font-size: 18px !important;
+  }
+  .fg-tag {
+    padding: 3px 9px !important;
+    font-size: 11px !important;
+  }
+  .fg-nav-btn {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+  }
+  #gallery.fg-section .album-links {
+    margin-top: 14px !important;
+    padding: 12px 12px 0 !important;
+    gap: 8px 18px !important;
+  }
+  #gallery.fg-section .album-links a {
+    font-size: 12.5px !important;
+  }
+/* 5. Make It Yours (#occasions) — compact phone fit */
+  .yp-lower {
+    padding-block: 18px 16px !important;
+    padding-inline: 10px !important;
+  }
+  main #occasions.studio {
+    margin-bottom: 18px !important;
+  }
+  .studio-top {
+    gap: 10px !important;
+    padding: 0 6px 12px !important;
+  }
+  main .yp-lower #occasions h2 {
+    font-size: clamp(1.85rem, 8vw, 2.35rem) !important;
+    padding-bottom: 0 !important;
+  }
+  .studio-events {
+    gap: 6px !important;
+  }
+  .studio-events button {
+    min-height: 34px !important;
+    padding: 5px 8px !important;
+    font-size: 12px !important;
+  }
+  .paper.studio-grid {
+    padding: 22px 16px 20px !important;
+  }
+  .studio-choices h3 {
+    font-size: clamp(1.55rem, 6.8vw, 2rem) !important;
+    line-height: 0.96 !important;
+    margin-top: 6px !important;
+  }
+  .studio-choices h3 br {
+    display: none !important;
+  }
+  .studio-group {
+    margin-top: 10px !important;
+  }
+  .studio-group p,
+  .studio-action label {
+    font-size: 13.5px !important;
+    margin-bottom: 6px !important;
+  }
+  .studio-picks {
+    gap: 6px !important;
+  }
+  .studio-picks button {
+    min-height: 34px !important;
+    padding: 5px 6px !important;
+    font-size: 12px !important;
+  }
+  .studio-preview {
+    margin: 12px auto 0 !important;
+    max-width: 235px !important;
+  }
+  .studio-plaque {
+    aspect-ratio: 1.2 !important;
+  }
+  #inscription {
+    font-size: 18px !important;
+    padding: 4px 12px !important;
+  }
+  .studio-action {
+    margin-top: 12px !important;
+  }
+  .studio-entry input {
+    padding: 9px 56px 9px 14px !important;
+    font-size: 13.5px !important;
+  }
+  #studio-chat {
+    margin-top: 10px !important;
+    min-height: 40px !important;
+    padding: 6px 8px 6px 16px !important;
+    font-size: 13.5px !important;
+  }
+  #studio-chat svg {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 5px !important;
+  }
+  .studio-process {
+    margin: 12px 0 0 !important;
+    gap: 4px 12px !important;
+    font-size: 10.5px !important;
+  }
+
+  /* 6. Visit Yum Prum & FAQ (#visit, #faq) — compact phone fit */
+  .paper.bakery-spread {
+    padding: 24px 16px 26px !important;
+    gap: 18px !important;
+  }
+  .bakery-photos {
+    width: 82% !important;
+    max-width: 270px !important;
+    aspect-ratio: 1.18 !important;
+  }
+  main .yp-lower #visit #visit-heading {
+    font-size: clamp(1.9rem, 8.2vw, 2.4rem) !important;
+    padding-bottom: 0 !important;
+  }
+  #bakery-status {
+    margin: 8px 0 12px !important;
+    padding: 5px 12px !important;
+    font-size: 11px !important;
+  }
+  .bakery-info {
+    font-size: 14px !important;
+  }
+  .bakery-hours {
+    margin-top: 8px !important;
+  }
+  .bakery-today {
+    margin: 10px 0 14px !important;
+    font-size: 13.5px !important;
+  }
+  .bakery-contact {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  .bakery-contact .yp-action {
+    min-height: 40px !important;
+    padding: 8px 14px !important;
+    font-size: 13.5px !important;
+  }
+  .bakery-spread #faq {
+    padding-top: 18px !important;
+    gap: 12px !important;
+  }
+  main .yp-lower #faq #faq-heading {
+    font-size: clamp(1.9rem, 8vw, 2.4rem) !important;
+    padding-bottom: 0 !important;
+  }
+  .bakery-questions {
+    gap: 8px !important;
+  }
+  .bakery-question {
+    border-radius: 20px !important;
+  }
+  .bakery-question h3 {
+    font-size: 14px !important;
+  }
+  .bakery-question button {
+    padding: 10px 12px 10px 16px !important;
+    min-height: 44px !important;
+    gap: 10px !important;
+  }
+  .bakery-question svg {
+    width: 26px !important;
+    height: 26px !important;
+    padding: 5px !important;
+  }
+  .bakery-question p span {
+    padding: 0 16px 14px 16px !important;
+    font-size: 13.5px !important;
+  }
+
+  /* 7. Footer (.yp-footer) — compact single-screen phone fit */
+  .yp-footer {
+    padding: 28px 18px 20px !important;
+  }
+  .yp-footer-inner {
+    gap: 20px !important;
+  }
+  .yp-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    row-gap: 18px !important;
+    column-gap: 14px !important;
+  }
+  .yp-footer-brand {
+    grid-column: 1 / -1 !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+  .yp-footer-logo-link {
+    align-items: center !important;
+  }
+  .yp-footer-emblem {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .yp-footer-logo-img {
+    width: 130px !important;
+  }
+  .yp-footer-tagline {
+    font-size: 0.8rem !important;
+    max-width: none !important;
+  }
+  .yp-footer-nav {
+    gap: 8px !important;
+    align-items: center !important;
+  }
+  .yp-footer-nav a,
+  .yp-footer-nav button {
+    font-size: 0.94rem !important;
+  }
+  .yp-footer-mascot {
+    grid-column: 1 / -1 !important;
+    justify-content: center !important;
+    padding-top: 0 !important;
+  }
+  .yp-footer-mascot img {
+    width: 112px !important;
+  }
+  .yp-footer-bottom {
+    padding-top: 14px !important;
+    gap: 10px !important;
+    text-align: center !important;
+  }
+  .yp-footer-credit {
+    text-align: center !important;
+    font-size: 0.78rem !important;
+  }
+  .yp-footer-utils {
+    justify-content: center !important;
+  }
+}

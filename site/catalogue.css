@@ -1,0 +1,87 @@
+/* Catalogue */
+#menu .filters{margin:clamp(20px,2vw,38px) 0}
+.catalogue-bar,.menu-search,.refine,.refine label,.menu-status,.quote-link{display:flex;align-items:center}
+.catalogue-bar,.menu-status{justify-content:space-between}
+.catalogue-bar{border-block:1px solid var(--line);gap:18px;padding:6px 0;font-size:clamp(14px,1.04vw,18px)}
+.menu-search{flex:1;min-width:0;gap:12px;padding:0 4px}
+.menu-search svg{color:var(--wine);width:21px;height:21px}
+.menu-search input,#menu-occasion,.refine input{margin:0;padding:0;background:transparent;border:0;border-radius:0}
+.menu-search input{height:46px;font-size:max(16px,1em)}
+.menu-search input::placeholder{color:var(--secondary)}
+.menu-search:focus-within{outline:2px solid var(--wine);outline-offset:3px;border-radius:8px}
+.menu-search input:focus{outline:none}
+.refine label{gap:9px;white-space:nowrap;min-height:44px;cursor:pointer;font-size:inherit}
+#menu-occasion{width:auto;padding-right:8px;font:inherit;min-height:44px;cursor:pointer}
+.refine input{width:17px;height:17px;accent-color:var(--wine);cursor:pointer}
+.refine:before{content:"";height:21px;width:1px;background:var(--line);margin-inline:clamp(14px,2vw,36px)}
+#menu-occasion{order:-1}
+.menu-status{font-size:clamp(13px,1vw,17px);color:var(--secondary);min-height:50px}
+.menu-status button,.search-grid{min-height:44px}
+.search-grid{margin-bottom:5px}
+#menu #empty-ideas{padding:2vw 0}
+#empty-ideas h3{font-size:clamp(34px,3vw,60px);margin:12px 0}
+#empty-ideas p{color:var(--secondary)}
+#menu .gallery-note{margin-top:20px}
+.card-wrap .frame,.product-photo{position:relative}
+.source{position:absolute;bottom:10px;left:10px;background:var(--milk);color:var(--secondary);padding:5px 10px;font:500 clamp(11px,.84vw,15px)/1.25 var(--body);border-radius:16px}
+.product-name{display:block;margin:14px 0 7px;font:500 clamp(22px,1.96vw,45px)/1.08 var(--display);letter-spacing:-.035em}
+.quote-link{gap:7px;color:var(--wine);font-size:clamp(13px,1vw,18px)}
+.quote-link svg{width:1.2em;height:1.2em;transition:transform var(--quick)}
+.card:hover .quote-link svg{transform:translateX(4px)}
+.card:hover .product-name{color:var(--wine)}
+.card:focus-visible{border-radius:var(--radius-card)}
+.card-wrap .card{display:block}
+.card-wrap>.save{min-width:44px;width:44px;height:44px}
+.product-photo{display:block;overflow:hidden;border-radius:16px;cursor:zoom-in}
+.product-photo .magnify{position:absolute;right:10px;top:10px;width:34px;height:34px;background:var(--milk);border-radius:50%;display:grid;place-items:center}
+.product-photo[aria-expanded=true]{cursor:zoom-out}
+.product-photo[aria-expanded=true] .magnify{transform:rotate(45deg)}
+dialog[data-panel=product] .detail small{color:var(--wine);font-weight:500}
+dialog[data-panel=product] .detail .save{padding:0 8px;margin-left:-8px}
+dialog[data-panel=product] #customize small{text-align:right}
+dialog[data-panel=product].zoomed .detail{display:block}
+.zoomed .product-photo{width:min(100%,68dvh);margin:0 auto 18px}
+@media(min-width:800px){
+ dialog[data-panel=product]{width:min(970px,94vw);padding:clamp(24px,3vw,46px);font-size:16px}
+ dialog[data-panel=product]:not(.zoomed) #popup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,3vw,46px)}
+ dialog[data-panel=product]:not(.zoomed) .detail{display:contents}
+ dialog[data-panel=product]:not(.zoomed) .product-photo{grid-column:1;grid-row:1/6;align-self:center;width:100%}
+ dialog[data-panel=product]:not(.zoomed) :is(#title,.detail>div,#customize,.back-list){grid-column:2}
+ dialog[data-panel=product] .back-list{justify-self:start}
+ dialog[data-panel=product] h2{font-size:clamp(35px,3.2vw,49px);margin-bottom:16px}
+ dialog[data-panel=product] .line .btn{padding:14px 22px}
+ dialog[data-panel=product].zoomed{width:min(680px,94vw)}
+}
+@media(max-width:799px){
+ .product-photo .source{bottom:6px;left:6px;font-size:10px;padding:4px 7px}
+ .product-photo .magnify{width:26px;height:26px;right:6px;top:6px}
+ .product-photo .magnify svg{width:17px}
+ dialog[data-panel=product] .detail{margin-bottom:8px}
+ dialog[data-panel=product] h2{margin-bottom:16px}
+ dialog[data-panel=product] #customize small{text-align:left}
+}
+@media(max-width:680px){
+ #menu .heading p{max-width:35ch}
+ .catalogue-bar{display:block;font-size:14px;padding:0}
+ .menu-search{border-bottom:1px solid var(--line);padding:2px 3px}
+ .refine{justify-content:space-between;padding:2px 0}
+ .refine:before{margin:0}
+ .refine label{gap:6px}
+ .menu-status{min-height:44px}
+ .card-wrap>.save{right:1px;top:1px;box-shadow:none;background:transparent}
+ .card-wrap>.save:before{position:absolute;inset:5px;border-radius:50%;content:'';background:var(--milk)}
+ .card-wrap>.save svg{position:relative}
+ .card-wrap>.save[aria-pressed=true]{background:transparent}
+ .card-wrap>.save[aria-pressed=true]:before{background:var(--blush)}
+ .frame .source{bottom:7px;left:7px;padding:4px 8px;font-size:10px}
+ .product-name{font-size:clamp(20px,5.2vw,29px);margin:10px 0 5px}
+ .quote-link{font-size:12px;gap:5px}
+}
+@media(max-width:370px){
+ .refine{font-size:13px}
+ .refine:before{display:none}
+ #menu-occasion{padding:0}
+ .product-photo .source{font-size:9px;padding:3px 5px}
+ dialog[data-panel=product] .line .btn{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){.card:hover .quote-link svg,.card:hover .pic{transform:none}}

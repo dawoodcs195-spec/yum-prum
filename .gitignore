@@ -1,0 +1,29 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+node_modules/
+
+# Local private pitch, reference & scratch folders (kept locally, excluded from GitHub)
+Client/
+References/
+components/
+site/.specify/
+
+# Local configuration, keys and preview output
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.zip
+.nav-work/
+.vercel/
+.netlify/
+playwright-report/
+test-results/

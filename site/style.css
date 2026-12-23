@@ -1,0 +1,141 @@
+/* Hallmark custom · Yum Prum Bakery · blush, piped edges and the teddy's bow */
+html{scroll-padding-top:clamp(78px,7.1vw,140px)}
+@media(max-width:680px){html{scroll-padding-top:70px}}
+@font-face{font-family:DM;src:url(assets/dm-sans.woff2);font-display:swap}
+
+:root{--pad:6.3vw;font:clamp(15px,1.14vw,21px)/1.55 var(--body);color:var(--ink);background:var(--milk);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,p,h1,h2,h3{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button,a{background:none;color:inherit;text-decoration:none;border:0;padding:0;cursor:pointer;transition:background var(--quick),color var(--quick),transform var(--quick) var(--ease)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+svg{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+img{display:block;width:100%}
+[hidden]{display:none!important}
+.skip{position:absolute;z-index:10;top:-100px;background:var(--milk);padding:12px}.skip:focus{top:0}
+h1,h2,h3{font:normal 5.4vw/.98 var(--display);letter-spacing:-.052em}
+i{color:var(--wine)}
+header,nav,.tools,.btn,.eyeline,.filters,.line,nav button{display:flex;align-items:center}
+header{justify-content:space-between;padding:0 var(--pad);height:clamp(78px,7.1vw,140px);position:sticky;top:0;z-index:2;background:var(--milk);border-bottom:1px solid #56151f0c}
+
+nav{gap:2.55vw}nav button{gap:.4em}nav svg{width:.95em}
+nav>*{position:relative;padding:.7em 0}
+nav>*:after{content:'';position:absolute;inset:auto 0 6px;height:1px;transform:scaleX(0);transition:.25s;background:currentColor}
+nav>*:hover:after{transform:scaleX(1)}
+.tools{gap:1.55vw}.bag,.hamb{display:grid;place-items:center;position:relative;min-width:38px;height:44px}.bag svg{width:1.75em;height:1.75em}.hamb{display:none}
+#count:not(:empty){background:var(--wine);color:var(--milk);position:absolute;right:-4px;top:0;border-radius:var(--radius-pill);min-width:19px;font-size:12px}
+.btn{display:inline-flex;gap:.8em;justify-content:center;line-height:1.2;border-radius:var(--radius-pill);background:var(--wine);padding:1.03em 1.65em;border:1px solid var(--wine);color:var(--milk);white-space:nowrap;min-height:44px}
+.btn svg{width:1.26em;height:1.26em;transition:transform .25s}.btn:hover svg{transform:translateX(3px)}
+header .btn{padding:.84em 1.45em}
+.outline{color:var(--wine);background:transparent}
+.btn:hover{background:var(--ink);color:var(--milk);transform:translateY(-2px)}
+
+.art{position:absolute;inset:0 0 0 auto;width:57%;z-index:-2}
+.art:after{content:'';position:absolute;inset:-1px 0 -1px -1px;background:linear-gradient(90deg,var(--blush) 0%,rgba(249,226,220,.5) 13%,transparent 34%)}
+.art img{object-fit:cover;aspect-ratio:auto;height:100%;animation:fade .65s both;object-position:center 49%}
+
+.eyeline{text-transform:uppercase;letter-spacing:.19em;font-size:.78em;font-weight:600;color:var(--wine);gap:.55em}
+.eyeline svg{width:1.52em;height:1.52em}
+h1{font-size:8.8vw;line-height:.88;position:relative;width:max-content;margin:1.85vw 0 2.3vw -.42vw}
+h1 i{letter-spacing:-.06em}
+h1 svg{position:absolute;width:.52em;height:.52em;right:-.65em;top:.07em;transform:rotate(11deg);color:#b74052}
+
+#menu,#gallery{text-align:center;padding:5.1vw var(--pad) 6.5vw}
+.heading p{margin-top:.85em;color:var(--secondary)}
+.filters{justify-content:center;flex-wrap:wrap;gap:.6em;margin:2.2vw auto}
+.filters button{padding:.68em 1.38em;border-radius:var(--radius-pill);border:1px solid var(--line)}
+.filters button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--milk)}
+.filters button:hover:not([aria-pressed=true]),.close:hover{background:var(--blush)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6vw var(--gap)}
+.card{text-align:left;min-width:0;}
+.frame{display:block;border-radius:var(--radius-card);overflow:hidden;background:#f5e4dc}
+.pic{display:block;width:100%;aspect-ratio:1;object-fit:cover;transition:transform .65s cubic-bezier(.19,1,.22,1)}
+
+.card:hover .pic{transform:scale(1.06)}
+
+.more{margin-top:3vw}
+.custom{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}
+.custom{margin:0 var(--pad);border-radius:2vw;overflow:hidden;background:var(--blush)}
+.custom>div:first-child{padding:4.8vw}
+.custom p{margin:1.6em 0;max-width:36em;font-size:1.09em}
+.customPic{height:100%;min-height:32vw;background:center / cover no-repeat url(assets/products/bento-box-1000.webp)}
+#gallery{padding-top:7vw}
+.link{text-decoration:underline;text-underline-offset:.26em;color:var(--wine)}
+.link:hover{color:#4e191e}
+.profile{background:url(assets/profile.webp) center / cover no-repeat}
+.boxes{background:url(assets/boxes.webp) center / cover no-repeat}
+
+.boxes{aspect-ratio:1.64}
+.profile{clip-path:circle(49%)}
+details{border-top:1px solid var(--line);text-align:left;padding:1.3em 0}
+summary{cursor:pointer;list-style:none;font-size:1.15em}summary:after{content:'+';float:right}details[open] summary{margin-bottom:.8em}details[open] summary:after{content:'−'}
+h3{font-size:2em}
+dialog{padding:34px;border:none;width:min(500px,94vw);border-radius:var(--radius-dialog);max-height:91dvh;background:var(--milk);color:inherit;overscroll-behavior:contain}
+dialog[open]{animation:rise .28s both}dialog::backdrop{background:#37101188;backdrop-filter:blur(6px)}html:has(dialog[open]){overflow:hidden}
+.close{font:30px/1 DM;width:42px;height:42px;border-radius:50%;background:#f6e7df;position:absolute;right:18px;top:18px}
+dialog h2{font-size:clamp(32px,3vw,48px);margin:0 32px 25px 0;outline:none!important}
+.navlist>*{display:flex;justify-content:space-between;align-items:center;padding:.72em 0;width:100%;border-bottom:1px solid var(--line);font-size:1.2em}
+.navlist>*:hover{color:var(--wine)}.navlist>*:after{content:'↗'}.navlist svg{display:none}
+.detail,.entry{display:grid;grid-template-columns:37% 1fr;align-items:center;gap:1em;margin-bottom:18px}
+.detail .pic,.entry .pic{border-radius:16px}
+small{display:block;color:#775050;margin-top:8px;font-size:.83em}
+.formrow{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+input,textarea,select{width:100%;display:block;padding:10px;border:1px solid #cfb5ad;border-radius:10px;background:var(--milk);margin:5px 0 14px;font-size:16px;min-width:0}
+label{font-size:.93em;min-width:0}textarea{resize:vertical}
+.line{justify-content:space-between;gap:10px}.line input{width:76px;margin:3px 0}.line .btn{align-self:end}
+.entry{grid-template-columns:23% 1fr;border-bottom:1px solid var(--line);padding-bottom:14px;overflow-wrap:anywhere}
+.entry p{font-size:.9em}.entry button+button{margin-left:1em}
+#checkout{margin-top:18px}
+.wide{width:100%;margin-top:16px}
+
+@keyframes fade{from{opacity:.2}}
+@media(max-width:1050px){
+ :root{--pad:4vw}nav{gap:1.7vw}header{font-size:14px}
+
+ .filters{margin:24px auto}.filters button{padding:.62em 1em}
+}
+@media(max-width:840px){
+ nav{display:none}.hamb{display:grid}.filters{gap:7px}
+ .cards{grid-template-columns:repeat(3,1fr)}
+
+ .art{width:53%}.art img{object-position:49% center}
+}
+@media(max-width:680px){
+ :root{--pad:5vw}header{height:70px}.tools{gap:7px}.tools .btn{font-size:13px;padding:.8em 1.1em}.tools .btn svg{display:none}.hamb{min-width:30px}.hamb svg{width:26px;height:26px}
+.eyeline{justify-content:center}.eyeline{font-size:10px}
+ h1{font-size:16.2vw;margin:5vw auto 6vw}h1 svg{width:.47em;right:-.52em}
+
+ .art{position:relative;width:100%;height:99vw;margin-top:-4vw;order:2}
+ .art:after{background:linear-gradient(var(--blush) 2%,transparent 20%)}
+
+ h2{font-size:11.5vw}#menu,#gallery{padding:12vw var(--pad)}
+ .heading p{font-size:14px;max-width:310px;margin:.75em auto 0}
+ .filters{font-size:13px;margin:6vw 0;gap:6px}.filters button{padding:.68em .86em}
+ .cards{grid-template-columns:1fr 1fr;gap:18px 12px}
+ .frame{border-radius:16px}
+ .more{margin-top:24px}
+ .custom{grid-template-columns:1fr;border-radius:20px}.custom>div:first-child{padding:8vw 6vw}.customPic{height:76vw}
+summary{font-size:1.03em}
+ dialog{padding:25px 20px}.detail{font-size:14px}.formrow{grid-template-columns:1fr 1fr}.line .btn{padding:1em 1.3em}
+}
+@media(max-width:365px){.tools{gap:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Decorative details */
+.bow{width:clamp(48px,5vw,80px);height:auto;margin-bottom:1.2em;transform:rotate(-9deg)}
+.cake-icon{width:56px;margin:0 auto 1rem}
+.custom{position:relative}
+.custom:before{content:"";position:absolute;pointer-events:none;background:url(assets/brand/gingham.svg) repeat;background-size:20px 20px}
+.custom:before{inset:0 auto 0 0;width:20px}
+.custom>div:first-child{padding-left:calc(4vw + 20px)}
+.bag-teddy{height:clamp(110px,23dvh,190px);margin:0 auto 1.1rem;width:auto}
+.empty-copy{text-align:center;color:var(--secondary)}
+
+.filters button,.close{min-height:44px}
+.close{min-width:44px}
+.filters button:focus-visible,.btn:focus-visible{outline-offset:4px}
+@media(max-width:680px){
+ .custom:before{inset:0 0 auto;width:auto;height:16px;background-size:16px 16px}
+ .custom>div:first-child{padding:calc(6vw + 16px) 6vw 8vw}
+ .bow{margin-bottom:12px}
+ .cake-icon{width:46px}
+}

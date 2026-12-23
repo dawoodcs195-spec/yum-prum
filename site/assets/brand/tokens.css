@@ -1,0 +1,21 @@
+/* Yum Prum • packaging and interface palette */
+:root {
+  --ink:#481a1b;
+  --wine:#842238;
+  --milk:#fffbf5;
+  --blush:#f9e2dc;
+  --ribbon:#f299a6;
+  --orange:#ec7725;
+  --line:#dfc7bd;
+  --secondary:#754d48;
+  --focus:#a23d12;
+  --display:CG,Georgia,serif;
+  --body:DM,system-ui,sans-serif;
+  --radius-card:clamp(16px,1.45vw,28px);
+  --radius-dialog:24px;
+  --radius-pill:999px;
+  --gap:clamp(12px,1.45vw,24px);
+  --quick:220ms;
+  --ease:cubic-bezier(.22,.68,.25,1);
+
+}

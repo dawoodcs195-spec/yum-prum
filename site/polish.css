@@ -1,0 +1,66 @@
+/* Navigation, hit areas and keyboard focus */
+header{transition:box-shadow var(--quick) var(--ease)}
+header.is-stuck{box-shadow:0 5px 18px #481a1b0d}
+header nav>a,header nav>button,.whatsapp,#popup .back-list,.mobile-links summary{min-height:44px}
+header nav>a,.mobile-links summary{display:flex;align-items:center}
+.mobile-links summary{justify-content:space-between}
+.mobile-links details{padding:7px 0}
+header nav>a[aria-current],#menu-toggle.in-menu{color:var(--wine)}
+header nav>a[aria-current]:after,header nav>a:focus-visible:after{transform:scaleX(1)}
+header .browse:after{display:block;pointer-events:none}
+header .browse:has(.in-menu):after,header .browse:has([aria-expanded=true]):after{transform:scaleX(1)}
+
+main>section[id]:focus{outline:none}
+:where(a,button,select,input,textarea,summary){scroll-margin-block:8px}
+:where(a,button,summary){touch-action:manipulation}
+dialog{scroll-padding-block:12px}
+#popup :where(input:not([type=checkbox],[type=radio],[type=file]),select){min-height:44px}
+#popup :where(button:not(.stepper button)){min-height:44px}
+#popup .detail .save{min-width:44px}
+#popup .pickup-options input,#popup .order-mode input{min-height:0}
+.visit-details .link,.gallery-note .link,.faq-list .link,#showcase small a,.pickup-link button{position:relative;display:inline-block}
+:is(.visit-details .link,.gallery-note .link,.faq-list .link,#showcase small a,.pickup-link button):before{
+ content:"";position:absolute;inset:50% 0 auto;height:44px;transform:translateY(-50%)
+}
+#popup a:focus-visible,.faq-list .link:focus-visible,footer a:focus-visible{border-radius:3px}
+:focus-visible{outline-width:3px}
+#menu .card-wrap .save:focus-visible,#popup .save:focus-visible,.album button:focus-visible,.occasion:focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 3px var(--milk)}
+#occasion-list{scroll-padding-block:0}
+#occasion-list .occasion{scroll-margin-block:0}
+#saved-live{position:fixed;inset:auto 0 max(18px,env(safe-area-inset-bottom));z-index:6;width:max-content;max-width:90vw;margin-inline:auto;background:var(--ink);border-radius:32px;color:var(--milk);text-align:center;font-size:15px;line-height:1.4;padding:12px 20px;box-shadow:0 6px 22px #481a1b22;pointer-events:none;opacity:0;translate:0 8px;transition:opacity .18s,translate .24s var(--ease)}
+#saved-live.shown{opacity:1;translate:none}
+@media(prefers-reduced-motion:no-preference){
+ .btn:active,.tool:active,.save:active,.filters button:active,.album-filters button:active{scale:.97}
+ :is(.btn,.tool,.save,.filters button,.album-filters button){transition:transform var(--quick) var(--ease),color var(--quick),background-color var(--quick),scale .16s var(--ease)}
+ .save[aria-pressed=true] svg{animation:heart-beat .32s var(--ease)}
+ .faq-list details[open] p{animation:answer-in .24s ease-out both}
+ .faq-list summary:after{transition:rotate .24s var(--ease)}
+ .faq-list details[open] summary:after{rotate:180deg}
+ .card-wrap:nth-child(-n+8),.album button{animation:show-design .32s var(--ease) backwards}
+ .card-wrap:nth-child(4n+2),.album button:nth-child(4n+2){animation-delay:35ms}
+ .card-wrap:nth-child(4n+3),.album button:nth-child(4n+3){animation-delay:70ms}
+ .card-wrap:nth-child(4n),.album button:nth-child(4n){animation-delay:105ms}
+ .card-wrap:focus-within,.album button:focus-visible{animation:none}
+ .product-name,.occasion-title,.album-name{transition:color var(--quick)}
+ #cake-form[data-step="2"] #cake-personal{animation:answer-in .28s var(--ease)}
+ dialog[open]::backdrop{animation:dim-in .22s ease-out both}
+}
+@keyframes answer-in{from{opacity:.35;translate:0 -4px}}
+@keyframes show-design{from{opacity:.5;translate:0 7px}}
+@keyframes dim-in{from{opacity:0}}
+@keyframes heart-beat{0%{scale:.78}52%{scale:1.25}100%{scale:1}}
+@media (hover:none),(pointer:coarse){
+ .card:hover .pic,.occasion:hover .pic,.card-wrap>.save:hover,.btn:hover,.btn:hover svg{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ #saved-live{translate:none}
+ .btn:hover,.btn:hover svg,.card-wrap>.save:hover{transform:none}
+
+}
+/* Keep the cake and its controls together on small tablets. */
+
+@media(max-width:365px){
+
+ #saved-live{font-size:14px}
+}

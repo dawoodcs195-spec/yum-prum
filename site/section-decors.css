@@ -1,0 +1,81 @@
+/* Floating Studio Bakery Cutouts across Homepage Sections & Footer */
+#cakes,
+#book,
+#menu,
+#gallery,
+#occasions,
+#visit,
+.yp-footer {
+  position: relative;
+}
+
+.yp-sec-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Keep interactive section content cleanly above background cutouts (never override absolute .paper-edge SVGs) */
+#cakes > :not(.yp-sec-decor):not(.paper-edge):not(.menu-edge),
+#book > :not(.yp-sec-decor):not(.paper-edge):not(.menu-edge),
+#menu > :not(.yp-sec-decor):not(.paper-edge):not(.menu-edge),
+#gallery > :not(.yp-sec-decor):not(.paper-edge):not(.menu-edge),
+#occasions > :not(.yp-sec-decor):not(.paper-edge):not(.menu-edge),
+#visit > :not(.yp-sec-decor):not(.paper-edge):not(.menu-edge),
+.yp-footer > :not(.yp-sec-decor) {
+  position: relative;
+  z-index: 2;
+}
+
+#visit > .yp-sec-decor {
+  z-index: 3;
+}
+
+.yp-decor-item {
+  position: absolute;
+  width: var(--sz, 62px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--op, 0.94);
+  filter: drop-shadow(0 14px 20px rgba(20, 5, 1, 0.42));
+  transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  animation: ypDecorFloat var(--dur, 6.8s) ease-in-out var(--delay, 0s) infinite alternate;
+  will-change: transform;
+}
+
+.yp-footer .yp-decor-item {
+  opacity: var(--op, 0.68);
+  filter: drop-shadow(0 12px 18px rgba(8, 2, 0, 0.55));
+}
+
+@keyframes ypDecorFloat {
+  0%   { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  100% { transform: translate3d(0, -10px, 0) rotate(calc(var(--r, 0deg) + 7deg)); }
+}
+
+@media (max-width: 1120px) {
+  .yp-decor-item {
+    width: calc(var(--sz, 62px) * 0.78);
+    opacity: calc(var(--op, 0.94) * 0.85);
+  }
+}
+
+@media (max-width: 760px) {
+  .yp-decor-item.hide-sm {
+    display: none;
+  }
+  .yp-decor-item {
+    width: calc(var(--sz, 62px) * 0.66);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yp-decor-item {
+    animation: none;
+  }
+}

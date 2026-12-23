@@ -1,0 +1,239 @@
+/* ===== FanGallery — Seamless Burnt-Orange Theme (Matches .menu-frame) ===== */
+
+#gallery.fg-section {
+  display: block !important;
+  width: 100%;
+  max-width: 1240px;
+  margin: clamp(56px, 7vw, 88px) auto 0 !important;
+  padding: clamp(20px, 3vw, 40px) 0 clamp(12px, 2vw, 24px) !important;
+  background: transparent !important;
+  color: #faf3ec !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  text-align: center;
+  box-shadow: none !important;
+}
+
+.fg-kicker {
+  display: inline-block;
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(250, 243, 236, .74);
+  margin-bottom: 10px;
+}
+
+#gallery.fg-section .fg-title {
+  margin: 0 auto;
+  max-width: 18ch;
+  padding: 0 24px;
+  font-family: "Bagel Fat One", sans-serif !important;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+  color: #faf3ec !important;
+}
+
+.fg-sub {
+  margin: 12px auto 0;
+  padding: 0 24px;
+  max-width: 48ch;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(250, 243, 236, .78);
+}
+
+/* Fan viewport */
+.fg-stage {
+  position: relative;
+  margin: clamp(36px, 4.5vw, 56px) auto 0;
+  width: 100%;
+  max-width: 1600px;
+  height: 460px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.fg-stage:active {
+  cursor: grabbing;
+}
+.fg-stage:focus-visible {
+  outline: 2px solid #faf3ec;
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+/* Individual arc card — clean borderless rounded photo floating on burnt-orange */
+.fg-card {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--cw, 225px);
+  height: var(--ch, 291px);
+  margin-left: calc(var(--cw, 225px) / -2);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #3e180b;
+  border: 0 !important;
+  box-shadow: 0 24px 48px rgba(18, 4, 1, .42), 0 0 0 1px rgba(250, 243, 236, .10);
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+.fg-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Caption row: arrows either side, title + tags centered */
+.fg-caption-row {
+  margin: clamp(14px, 2vw, 26px) auto 0;
+  padding: 0 24px;
+  max-width: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fg-nav-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .18s ease, background-color .18s ease, border-color .18s ease;
+}
+.fg-nav-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fg-prev {
+  background: rgba(250, 243, 236, .12);
+  color: #faf3ec;
+  border: 1px solid rgba(250, 243, 236, .28);
+  backdrop-filter: blur(8px);
+}
+.fg-prev:hover {
+  background: rgba(250, 243, 236, .24);
+  transform: translateY(-1px);
+}
+.fg-next {
+  background: #faf3ec;
+  color: #381a10;
+  border: 1px solid #faf3ec;
+}
+.fg-next:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.fg-caption {
+  flex: 1;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  text-align: center;
+  transition: opacity .22s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.fg-caption.is-fading {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.fg-label {
+  margin: 0;
+  font-family: "Bagel Fat One", sans-serif;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #faf3ec;
+}
+.fg-label a {
+  color: inherit;
+  text-decoration: none;
+}
+.fg-label a:hover {
+  opacity: .82;
+}
+.fg-tags {
+  display: none !important;
+}
+.fg-tag {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(250, 243, 236, .14);
+  border: 1px solid rgba(250, 243, 236, .22);
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #faf3ec;
+}
+
+/* Keep Instagram / Google Maps / Play Collection row crisp on burnt-orange */
+#gallery.fg-section .album-links {
+  margin: 28px auto 0;
+  padding: 22px 24px 0;
+  max-width: 720px;
+  border-top: 1px solid rgba(250, 243, 236, .18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 36px;
+}
+#gallery.fg-section .album-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #faf3ec;
+  text-decoration: none;
+}
+#gallery.fg-section .album-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#gallery.fg-section .album-links svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+@media (max-width: 640px) {
+  .fg-caption-row {
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .fg-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+}

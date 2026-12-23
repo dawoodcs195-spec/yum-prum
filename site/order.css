@@ -1,0 +1,82 @@
+/* Quote bag and editable message */
+dialog[data-panel=bag],dialog[data-panel=review]{font-size:16px}
+dialog[data-panel=bag] #title{margin-bottom:10px;font-size:42px}
+.order-privacy,.order-warning,.order-hint,.demo-status,#copy-status{color:var(--secondary);font-size:14px;line-height:1.4}
+.order-privacy,.order-warning{margin-bottom:22px}
+.order-warning{background:var(--blush);border-radius:14px;padding:14px}
+#popup .entry{grid-template-columns:94px minmax(0,1fr);align-items:start;gap:8px 16px;margin-bottom:15px;padding-bottom:15px}
+.entry>div>strong,.review-product strong{font:normal 25px/1.08 var(--display);letter-spacing:-.025em}
+.entry small,.review-product small{font-size:12px;margin:4px 0;color:var(--wine);letter-spacing:.055em}
+.entry p{font-size:14px;line-height:1.5;color:var(--secondary)}
+.entry-actions,.bag-actions,.review-heading,.review-product,.flex-date,#branch{display:flex;align-items:center}
+.entry-actions{grid-column:1/-1;gap:20px}
+.entry-actions .stepper{margin:0 auto 0 0}
+.entry-actions button+button{margin-left:0}
+.entry-actions .link,.bag-actions button,.review-heading button{min-height:44px;font-size:14px}
+.entry-actions .stepper button{width:44px;height:44px}
+.bag-actions,.review-heading{justify-content:space-between;gap:8px}
+.entry+.bag-actions{margin-top:-14px}
+.order-mode{border:0;padding:0;min-width:0;margin:18px 0 0}
+.order-mode legend,.review-heading h3{font:normal 29px/1.05 var(--display);letter-spacing:-.035em;margin:0 0 14px;padding:0}
+.order-mode>div{border-radius:28px;background:var(--blush);padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.order-mode label{position:relative;text-align:center}
+.order-mode input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer;margin:0}
+.order-mode span{display:grid;place-items:center;min-height:44px;font-size:15px;color:var(--wine);border-radius:26px;transition:background var(--quick)}
+.order-mode input:checked+span{background:var(--wine);color:var(--milk)}
+.order-mode input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+#branch{font-size:14px;color:var(--secondary);gap:8px;margin:16px 0 18px}
+#areaLabel{display:block;margin:14px 0}
+.order-when{display:grid;grid-template-columns:1.12fr 1fr;gap:12px}
+#checkout input:not([type=radio],[type=checkbox]),#checkout select{min-height:46px;margin:5px 0 0}
+#checkout input[type=date]{appearance:none;max-width:100%;padding:8px}
+.flex-date{min-height:44px;gap:9px;cursor:pointer;width:fit-content}
+.flex-date input{accent-color:var(--wine);margin:0;width:18px;height:18px;cursor:pointer}
+#checkout input:disabled{opacity:.58}
+#checkout [aria-invalid=true]{border-color:var(--wine)}
+.order-error,#order-alert{color:var(--wine);font-size:14px;display:block}
+.order-error:not(:empty),#order-alert:not(:empty){margin:5px 0}
+.gift{padding:0;border-bottom:1px solid var(--line);margin-top:4px}
+.gift summary{font:normal 15px/1.4 var(--body);letter-spacing:normal;min-height:48px;display:flex;align-items:center;gap:4px;justify-content:flex-start}
+.gift summary:after{margin-left:auto}
+.gift summary span{color:var(--secondary)}
+.gift[open] summary{margin:0}
+#checkout .btn{margin-top:20px}
+.order-hint{text-align:center;margin:12px auto 0;max-width:38ch}
+dialog[data-panel=review]{width:min(940px,96vw);padding:clamp(24px,3vw,45px)}
+dialog[data-panel=review] #title{font-size:clamp(35px,3.65vw,54px)}
+.review-layout{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:start;gap:clamp(24px,3vw,42px)}
+.review-details{background:var(--blush);border-radius:20px;padding:16px 22px 22px}
+.review-heading{margin-bottom:10px;min-height:44px}
+.review-heading h3{margin:0}
+.review-product{gap:13px;margin:12px 0}
+.review-product .pic{width:70px;aspect-ratio:1;border-radius:12px}
+
+.review-product .pic[src$="cake.svg"]{padding:12px;background:var(--milk)}
+.review-product strong{font-size:23px}
+.review-destination{white-space:pre-line;overflow-wrap:anywhere;border-top:1px solid #dcb4ac;font-size:14px;padding-top:16px;margin-top:20px}
+.review-message .review-heading{margin:0 0 4px}
+#draft{margin:0 0 12px;line-height:1.5;padding:16px;border-radius:16px;min-height:190px;height:clamp(220px,36vh,400px)}
+#copy-status:not(:empty){margin-top:9px;font-weight:600;color:var(--wine)}
+#copy-draft:disabled{opacity:.55;cursor:not-allowed}
+.review-message .bag-actions{margin-top:5px}
+@media(max-width:760px){
+ dialog[data-panel=review]{padding:24px 18px;width:min(96vw,510px);max-height:96dvh}
+ dialog[data-panel=review] #title{margin-bottom:16px}
+ .review-layout{grid-template-columns:minmax(0,1fr);gap:8px}
+ .review-details{padding:6px 14px 12px;border-radius:16px}
+ .review-heading{margin:0}
+ .review-heading h3{font-size:24px}
+ .review-product{margin:3px 0 8px}
+ .review-product .pic{width:48px}
+ .review-product strong{font-size:20px}
+ .review-destination{padding-top:9px;margin-top:8px;font-size:13px}
+ #draft{height:30dvh;min-height:185px;padding:12px;font-size:16px}
+}
+@media(max-width:380px){
+ #popup .entry{grid-template-columns:74px minmax(0,1fr);gap:8px 12px}
+ .order-mode span,.order-when label{font-size:13px}
+ .order-when{grid-template-columns:1fr;gap:12px}
+ .entry-actions{gap:15px}
+ #checkout .btn{padding-inline:12px}
+ .review-heading label,.review-heading button{font-size:13px}
+}

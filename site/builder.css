@@ -1,0 +1,73 @@
+/* Guided cake requests */
+#open-builder{display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px}
+#open-builder svg{width:17px}
+dialog[data-panel=builder]{width:min(935px,95vw);padding:0;font-size:16px}
+dialog[data-panel=builder] #title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#cake-form{display:grid;grid-template-columns:43% minmax(0,1fr)}
+.cake-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--blush);gap:22px;padding:40px 9%;text-align:center}
+#cake-photo{width:100%;border-radius:50% 50% 14px 14px;overflow:hidden}
+#cake-photo .pic{aspect-ratio:1;}
+
+#cake-photo .profile{clip-path:circle(48%)}
+#cake-photo:has(.local-photo){border-radius:16px}
+#cake-photo .local-photo{object-fit:contain}
+#cake-photo:has(.profile){border-radius:0}
+.cake-caption strong{font:normal 32px/1.05 var(--display);letter-spacing:-.035em}
+.cake-caption small{margin-top:6px;color:var(--secondary)}
+.cake-controls{min-width:0;padding:38px clamp(26px,3vw,44px) 32px}
+.cake-progress,.cake-footer,.cake-file,#cake-choose{display:flex;align-items:center;gap:14px}
+.cake-progress{font-size:12px;letter-spacing:.14em;color:var(--wine);text-transform:uppercase;font-weight:600;margin-right:45px}
+.cake-progress span+span{width:78px;height:3px;background:var(--line)}
+.cake-progress span+span:before{content:"";display:block;background:var(--wine);width:50%;height:100%;transition:width .3s var(--ease)}
+[data-step="2"] .cake-progress span+span:before{width:100%}
+#cake-heading{font-size:clamp(36px,3.6vw,50px);letter-spacing:-.05em;margin:12px 0 22px;outline:none}
+.cake-row{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
+#cake-form input,#cake-form select,#cake-form textarea{min-height:44px;max-width:100%;margin:4px 0 13px}
+#cake-form input[type=date]{appearance:none}
+#cake-form label{display:block;font-size:14px}
+#cake-form label span,.cake-help{color:var(--secondary)}
+.cake-help,#cake-error,.attach-note{font-size:13px;line-height:1.45}
+#date-tip{margin:-6px 0 13px}
+#cake-error:not(:empty),.attach-note{margin-top:10px;color:var(--wine);font-weight:600}
+.cake-file{gap:10px}
+.cake-file>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px}
+.cake-file button{min-height:44px;font-size:14px;color:var(--wine)}
+#cake-choose{gap:8px}
+#cake-choose:before{content:"+";font-size:20px;width:30px;line-height:30px;background:var(--blush);border-radius:50%}
+#cake-thumb{width:58px;height:58px;object-fit:contain;background:var(--blush);border-radius:10px}
+#cake-tip{margin-top:6px}
+.cake-footer{margin-top:22px;justify-content:space-between}
+.cake-footer .link{min-height:44px}
+#cake-next{margin-left:auto}
+#cake-next:disabled{opacity:.6}
+.entry p{overflow-wrap:anywhere;white-space:pre-line}
+.entry>div{min-width:0}
+.entry>.pic[src$="cake.svg"]{background:var(--blush);padding:18%}
+@media(max-width:760px){
+ dialog[data-panel=builder]{width:min(510px,96vw);max-height:96dvh}
+ #cake-form{display:block}
+ .cake-visual{flex-direction:row;justify-content:flex-start;text-align:left;gap:14px;padding:16px 64px 16px 20px}
+ #cake-photo{width:86px;flex-shrink:0;border-radius:14px}
+ .cake-caption strong{font-size:25px}
+ .cake-caption small{font-size:12px;line-height:1.25;margin-top:4px}
+ .cake-controls{padding:20px}
+ #cake-heading{margin:7px 0 16px}
+ #cake-form input,#cake-form select,#cake-form textarea{margin-bottom:10px}
+ .cake-footer{margin-top:14px}
+ #cake-next{padding:13px 20px}
+ .cake-row{gap:10px}
+ #cake-tip{font-size:12px}
+}
+@media(max-width:380px),(max-height:760px) and (max-width:760px){
+ #cake-photo{width:62px}
+ .cake-visual{padding:12px 56px 12px 16px}
+ .cake-caption strong{font-size:22px}
+ .cake-controls{padding:16px}
+ #cake-heading{font-size:32px}
+ #cake-next{font-size:14px;padding:12px 15px}
+ .cake-controls .cake-footer{font-size:14px}
+}
+.entry .pic.boxes{aspect-ratio:1;}
+.entry .pic.profile{clip-path:circle(48%)}
+#cake-photo:has(.local-photo) img{background:var(--milk)}
+@media(max-width:760px){#cake-form .cake-caption{min-width:0;overflow-wrap:anywhere}}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Yum Prum teddy</title>
+<rect width="64" height="64" rx="16" fill="#842238"/>
+<g fill="#FFFBF5"><circle cx="15" cy="19" r="10"/><circle cx="49" cy="19" r="10"/><ellipse cx="32" cy="35" rx="23" ry="21"/></g>
+<g fill="#481A1B"><circle cx="22" cy="32" r="3.3"/><circle cx="42" cy="32" r="3.3"/><path d="M27 40Q25 35 32 36Q39 35 37 40L32 45Z"/></g>
+<path d="M32 43q-4 7-9 2m9-2q4 7 9 2" fill="none" stroke="#481A1B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M32 12Q18-2 20 14Q19 23 32 16Q45 23 44 14Q46-2 32 12Z" fill="#f299a6" stroke="#842238" stroke-width="2"/><circle cx="32" cy="14" r="3.3" fill="#842238"/></svg>

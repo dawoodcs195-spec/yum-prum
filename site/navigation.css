@@ -1,0 +1,57 @@
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.open-result{display:flex;align-items:center;text-align:left;width:100%;gap:14px;border-radius:14px;padding:8px}
+.open-result img{width:60px;height:60px;border-radius:12px}
+.open-result:hover,.tool:hover,.hamb:hover,.stepper button:hover{background:var(--blush)}
+.pickup-address,.whatsapp{display:flex;gap:9px;align-items:center}
+.pickup-address{background:var(--blush);padding:17px;margin:20px 0;border-radius:16px}
+.tools{gap:3px}
+.tools .btn{margin-left:12px}
+.tool,.hamb,.save{display:grid;place-items:center;position:relative;width:44px;min-width:44px;height:44px;border-radius:50%;color:var(--ink)}
+.hamb{display:none}
+.tool svg,.hamb svg,.save svg{width:23px;height:23px}
+.tools b:not(:empty){font:12px/19px var(--body);min-width:19px;border-radius:50px;position:absolute;top:-1px;right:0;background:var(--wine);color:var(--milk)}
+.tools #count:not(:empty){right:0;top:-1px}
+.card-wrap{position:relative;min-width:0}
+.card{width:100%}
+.save{color:var(--wine);transition:background-color .2s,transform .2s}
+.save:hover{background:var(--blush)}
+.save[aria-pressed=true] svg{fill:currentColor}
+.save svg{width:21px;height:21px}
+.card-wrap>.save{position:absolute;right:8px;top:8px;background:var(--milk);box-shadow:0 2px 10px #481a1b12}
+.card-wrap>.save:hover{transform:scale(1.06)}
+.card-wrap>.save[aria-pressed=true]{background:var(--blush)}
+.detail .save{width:auto;display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;border-radius:10px}
+.detail .save:after{content:'Save'}
+.detail .save[aria-pressed=true]:after{content:'Saved'}
+dialog:is([data-panel=search],[data-panel=saved],[data-panel=bag],[data-panel=mobile]){inset:0 0 0 auto;margin:0;height:100dvh;max-height:100dvh;border-radius:24px 0 0 24px;width:min(490px,100%);padding:36px 28px max(32px,env(safe-area-inset-bottom));animation:slide-in .29s var(--ease) both}
+@keyframes slide-in{from{transform:translateX(100%)}}
+dialog .close{z-index:1}
+#popup h2{margin-right:46px}
+#popup .back-list{margin:0 0 18px;min-height:36px}
+#menu:focus{outline:none}
+.find{display:flex;align-items:center;border:1px solid #bc9387;border-radius:40px;gap:12px;padding:0 17px;background:var(--milk)}
+.find:focus-within{outline:2px solid var(--wine)}
+.find input{margin:0;padding:14px 0;background:none;border:0;outline:none;flex:1}
+#total,.hint{margin:18px 0 10px;color:var(--secondary);font-size:14px}
+.result{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);padding:6px 0}
+.open-result{font:23px/1.15 var(--display);letter-spacing:-.02em}
+.open-result small{font:13px/1.4 var(--body);letter-spacing:normal;margin:3px 0 0}
+.empty-bow{width:110px;margin:12vh auto 26px}
+.stepper{display:inline-flex;border:1px solid var(--line);border-radius:28px;align-items:center;margin:9px 14px 4px 0;vertical-align:middle}
+.stepper button{font-size:20px;width:38px;height:40px;border-radius:50%}
+.entry .stepper button+button{margin:0}
+.stepper span{min-width:22px;text-align:center}
+.stepper button:disabled{opacity:.45;cursor:default}
+.entry .link{font-size:14px;min-height:40px}
+.whatsapp{justify-content:center;color:var(--wine);margin-top:18px;padding:8px}
+@media(max-width:680px){.tools{gap:0}.tools .btn{display:none}.card-wrap>.save{width:40px;min-width:40px;height:40px;right:5px;top:5px}.card-wrap>.save svg{width:19px}.hamb svg{width:24px}.tools b:not(:empty){font-size:11px}
+ dialog:is([data-panel=search],[data-panel=saved],[data-panel=bag],[data-panel=mobile]){border-radius:0;width:100%;padding:30px 5vw max(30px,env(safe-area-inset-bottom))}
+ #popup h2{font-size:38px}
+}
+@media(max-width:365px){header{gap:0;padding:0 10px}.tool,.hamb{width:44px;min-width:44px}}
+@media(prefers-reduced-motion:reduce){#catalog-panel,dialog[open]{animation:none!important}}
+
+.tools b:empty{display:none}
+@media(max-width:680px){dialog[data-panel=search],dialog[data-panel=saved],dialog[data-panel=bag]{max-width:100vw}}
+@media(max-width:365px){#popup h2{font-size:32px}.open-result{font-size:20px}}
