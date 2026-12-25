@@ -854,7 +854,6 @@ function filter(i,occasion=null,keepFilters=false,showAll=false){
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('a[href="#menu"]')){resetMenu();menu()}
- if(e.target.closest('dialog a[href="#gallery"]'))$('.gallery-fold').open=true
  if(e.target.closest('dialog a')&&dialog.dataset.panel!=='pickup')dialog.close()
  if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}
  const el=e.target.closest('[data-act]');if(!el)return
@@ -936,19 +935,22 @@ function initPolish(){
  const header=$('header')
  const links=[...document.querySelectorAll('header nav > a[href^="#"]')]
  const sections=links.map(link=>$(link.hash))
- const menuSections=[$('#menu')]
+ const menuSections=[$('#menu'),$('#gallery')]
+ const reviews=$('#reviews')
  let scheduled=false
  function markSection(){
   scheduled=false
   const edge=header.getBoundingClientRect().bottom+Math.min(170,innerHeight*.26)
   const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2
   header.classList.toggle('is-stuck',scrollY>10)
+  const paper=reviews.getBoundingClientRect()
+  header.classList.toggle('over-paper',paper.top<header.offsetHeight && paper.bottom>0)
   function here(section){
    const rect=section.getBoundingClientRect()
    return rect.top<=edge&&rect.bottom>edge
   }
   links.forEach((link,i)=>{
-   const active=bottom?link.hash==='#faq':here(sections[i]) && !(link.hash==='#visit' && here($('#faq')))
+   const active=bottom?link.hash==='#faq':here(sections[i])
    if(active)link.setAttribute('aria-current','location')
    else link.removeAttribute('aria-current')
   })

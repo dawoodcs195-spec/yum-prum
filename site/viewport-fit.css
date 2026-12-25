@@ -1,21 +1,88 @@
 /* Single-Screen Fit Tuning for All Homepage Sections (excludes product detail pages) */
 
-/* Clean anchor landing below floating navbar */
-#cakes,
-#book,
-#menu,
-#gallery,
-#occasions,
-#visit,
-#faq {
-  scroll-margin-top: 78px;
+/* Each homepage feature can fill a viewport and grow with its content.
+   Reserve space above the content for the floating bar. The whole screen
+   should land at the viewport edge, cancelling the global scroll padding. */
+body#home {
+  --screen-top: calc(var(--yp-bar-height) + 12px);
+  --screen-bottom: clamp(28px, 5svh, 72px);
+}
+
+body#home :is(#cakes, #book, #gallery, #reviews, #occasions, #visit, #faq, .yp-footer) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-content: center;
+  scroll-margin-top: -80px;
+  margin-block: 0 !important;
+  padding-block: var(--screen-top) var(--screen-bottom) !important;
+}
+
+main .menu-frame {
+  margin-top: 0;
+}
+
+main #gallery.fg-section {
+  font: 500 16px/1.4 var(--body);
+  letter-spacing: -.02em;
+}
+
+main .yp-lower {
+  padding-block: 0;
+}
+
+body#home #book {
+  --screen-bottom: 20px;
+}
+
+main .facts {
+  margin-bottom: 20px !important;
+}
+
+@media (min-width: 900px) {
+  #gallery.fg-section .fg-sub { max-width: 660px; }
+  #gallery.fg-section .fg-caption-row { margin-top: 12px; }
+  #gallery.fg-section .album-links { margin-top: 12px; padding-top: 12px; }
+}
+
+/* The header is transparent over the terracotta screens. */
+body#home header.yp-bar.over-paper {
+  background: #542111 !important;
+}
+
+/* Pair the preview with the four steps on portrait screens. */
+@media (max-width: 860px) {
+  #occasions .studio-visual {
+    grid-area: 2 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4%;
+    margin-top: 12px;
+  }
+  #occasions .studio-preview {
+    width: min(52%, 26svh);
+    margin: 0 !important;
+  }
+  #occasions .studio-process {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px !important;
+    width: auto;
+    margin: 0 !important;
+  }
+  #occasions .studio-process li::before,
+  #occasions .studio-process li::after { display: none; }
+  #occasions { --screen-bottom: 20px; }
+}
+
+@media (min-width: 761px) and (max-width: 860px) {
+  .yp-lower .paper { padding-block: 32px; }
+  .yp-lower .studio-top { gap: 14px; padding-bottom: 16px; }
+  .yp-lower .studio-group { margin-top: 14px; }
 }
 
 @media (min-width: 900px) {
   /* 1. Signature Cakes (#cakes) — headline, 3 cards, and bottom arrows fit in 1 screen */
-  main #cakes {
-    padding-block: clamp(20px, 2.8vh, 36px) !important;
-  }
   main #cakes .cakes-intro {
     padding-bottom: clamp(14px, 2vh, 22px) !important;
     gap: 18px !important;
@@ -44,23 +111,19 @@
   }
 
   /* 2. The Cake Book (#book) — title + full open book spread fit in 1 screen */
-  main #book {
-    padding-block: clamp(20px, 2.8vh, 36px) !important;
-  }
   main #book h2 {
     font-size: clamp(2.1rem, 3.6vw, 3.2rem) !important;
     margin-top: 4px !important;
   }
-  main #book .book-head {
-    margin-bottom: clamp(14px, 2vh, 22px) !important;
+  main #book .book-intro, main #book .spread {
+    max-width: clamp(840px, 127svh, 1240px);
   }
-  main #book .book-stage,
-  main #book .book-spread,
-  main #book .book-shell {
-    max-width: min(1020px, 80vw) !important;
-    max-height: 70vh !important;
-    margin-inline: auto !important;
-  }
+  main #book .book-intro { padding-bottom: clamp(14px, 2svh, 26px); }
+  main #book .spread { min-height: clamp(395px, 55svh, 608px); }
+  main #book .book-index { margin-top: 10px; }
+  main #book .recipe { padding-block: 6%; }
+  main #book .recipe dl { margin: 15px 0; }
+  main #book .recipe dl div { padding-block: 9px; }
 
   /* 3. Our Menu (.menu-frame / #menu) — compact header + tighter paper & card spacing */
   .menu-frame {
@@ -86,10 +149,6 @@
   }
 
   /* 4. The Gallery (#gallery.fg-section) — heading + full curved arc fit in 1 screen */
-  #gallery.fg-section {
-    margin-top: clamp(18px, 2.4vh, 32px) !important;
-    padding: clamp(16px, 2.4vh, 28px) 0 clamp(14px, 2vh, 24px) !important;
-  }
   #gallery.fg-section .fg-title {
     font-size: clamp(2rem, 3.5vw, 3.1rem) !important;
   }
@@ -99,16 +158,10 @@
   }
   .fg-stage {
     margin-top: clamp(16px, 2.4vh, 28px) !important;
-    height: clamp(320px, 48vh, 410px) !important;
+    height: clamp(285px, 41svh, 410px) !important;
   }
 
   /* 5. Make It Yours (#occasions) — title, customizer controls & cake plaque fit in 1 screen */
-  .yp-lower {
-    padding-block: clamp(24px, 3vh, 42px) 0 !important;
-  }
-  main #occasions.studio {
-    margin-bottom: clamp(24px, 3vh, 42px) !important;
-  }
   .studio-top {
     padding-bottom: clamp(14px, 2vh, 22px) !important;
   }
@@ -157,7 +210,7 @@
   }
 
   /* 6. Visit Yum Prum & FAQ (#visit) — clean single-screen proportions */
-  .paper.bakery-spread {
+  .paper.bakery-spread, .paper.faq-paper {
     max-width: min(1220px, 92vw) !important;
     padding: clamp(30px, 3.8vh, 48px) clamp(30px, 4vw, 56px) !important;
     row-gap: clamp(22px, 3vh, 38px) !important;
@@ -179,9 +232,6 @@
   .bakery-today {
     margin: 0.9em 0 !important;
   }
-  .bakery-spread #faq {
-    padding-top: clamp(20px, 2.6vh, 32px) !important;
-  }
   main .yp-lower #faq #faq-heading {
     font-size: clamp(2.4rem, 4vw, 3.6rem) !important;
   }
@@ -200,9 +250,6 @@
 
 /* Mobile 2-column Signature Cakes & Menu cards — single-screen balanced fit */
 @media (max-width: 760px) {
-  main #cakes {
-    padding-block: 20px 24px !important;
-  }
   main #cakes .cakes-intro {
     max-width: 100% !important;
     padding: 0 16px 16px !important;
@@ -285,8 +332,7 @@
 
   /* 2. The Cake Book (#book) — full 2-page open book spread & 3D page turn on phone */
   main #book {
-    padding: 20px 8px 24px !important;
-    margin-bottom: 0 !important;
+    padding-inline: 8px !important;
   }
   main #book .book-intro {
     max-width: 100% !important;
@@ -515,10 +561,6 @@
   }
 
   /* 4. The Gallery (#gallery.fg-section) — single-screen phone fit */
-  #gallery.fg-section {
-    margin-top: 20px !important;
-    padding: 16px 0 12px !important;
-  }
   .fg-kicker {
     font-size: 10.5px !important;
     margin-bottom: 4px !important;
@@ -567,11 +609,7 @@
   }
 /* 5. Make It Yours (#occasions) — compact phone fit */
   .yp-lower {
-    padding-block: 18px 16px !important;
     padding-inline: 10px !important;
-  }
-  main #occasions.studio {
-    margin-bottom: 18px !important;
   }
   .studio-top {
     gap: 10px !important;
@@ -652,7 +690,7 @@
   }
 
   /* 6. Visit Yum Prum & FAQ (#visit, #faq) — compact phone fit */
-  .paper.bakery-spread {
+  .paper.bakery-spread, .paper.faq-paper {
     padding: 24px 16px 26px !important;
     gap: 18px !important;
   }
@@ -689,8 +727,7 @@
     padding: 8px 14px !important;
     font-size: 13.5px !important;
   }
-  .bakery-spread #faq {
-    padding-top: 18px !important;
+  .paper.faq-paper {
     gap: 12px !important;
   }
   main .yp-lower #faq #faq-heading {

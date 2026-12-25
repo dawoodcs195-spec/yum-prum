@@ -112,9 +112,8 @@ main .yp-lower #visit #visit-heading {font-size:clamp(49px,5.33vw,98px);line-hei
 .bakery-today a,#directions:hover {text-decoration:underline;text-underline-offset:.18em}
 .bakery-contact .yp-action {font-size:clamp(14px,1.1vw,19px);padding-inline:1.2em}
 .yp-action.social {color:var(--rust);background:transparent;border:1px solid}
-.bakery-spread #faq {
-  grid-column:1/-1;display:grid;grid-template-columns:1fr 2.3fr;gap:4%;
-  padding-top:clamp(30px,3.6vw,64px);border-top:1px solid #54211130;
+.faq-paper {
+  grid-template-columns:1fr 2.3fr;gap:4%;align-items:start;
 }
 main .yp-lower #faq #faq-heading {font-size:clamp(60px,6.4vw,114px);color:#542111}
 .bakery-questions {display:grid;gap:10px}
@@ -182,10 +181,10 @@ main .yp-lower #faq #faq-heading {font-size:clamp(60px,6.4vw,114px);color:#54211
  #studio-chat {width:100%;justify-content:space-between;margin-top:15px}
  .studio-process {margin:22px 0 6px;font-size:clamp(10px,1.9vw,13px)}
  .bakery-spread {gap:36px}
- .bakery-photos,.bakery-info,.bakery-spread #faq {width:100%;max-width:570px;justify-self:center}
+ .bakery-photos,.bakery-info,.faq-paper>*:not(.paper-edge) {width:100%;max-width:570px;justify-self:center}
  .bakery-photos {width:94%}
  main .yp-lower #visit #visit-heading {font-size:clamp(41px,10vw,65px)}
- .bakery-spread #faq {grid-template-columns:1fr;gap:22px}
+ .faq-paper {grid-template-columns:1fr;gap:22px}
  main .yp-lower #faq #faq-heading {font-size:48px}
  .bakery-question h3 {font-size:16px}
  .bakery-question button {padding:12px 12px 12px 18px;min-height:58px}
